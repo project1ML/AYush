@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suspicious Website 😈</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a40);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    section {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      animation: fadeIn 0.8s ease-in-out;
+      padding: 20px;
+    }
+
+    section.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2rem;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080; }
+      to { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    label {
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      cursor: pointer;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ff0080;
+      color: white;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #00ffff;
+      color: #000;
+    }
+
+    .green-btn {
+      background: #4CAF50;
+    }
+
+    .red-btn {
+      background: #e50914;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <section id="page1" class="active">
+    <h1>Why did you click this? 🤔</h1>
+    <label>
+      <input type="checkbox" id="trustBox"> Because I trust you
+    </label>
+  </section>
+
+  <!-- Page 2 -->
+  <section id="page2">
+    <h1>Thank you for trusting me 🙏</h1>
+    <p>I have shared this link with you to remind you something...</p>
+    <p>Do you want to know?</p>
+    <button onclick="nextPage('page3')">Yes</button>
+  </section>
+
+  <!-- Page 3 -->
+  <section id="page3">
+    <h1>Are you really sure you want to know? 😏</h1>
+    <button onclick="nextPage('page4')">Yes 100% I want to know!</button>
+  </section>
+
+  <!-- Page 4 -->
+  <section id="page4">
+    <h1 style="color: #ffea00; font-size: 2.5rem;">
+      You have your MIDTERM EXAMS this month 😡
+    </h1>
+    <button onclick="nextPage('page5')">Yeah, I know...</button>
+  </section>
+
+  <!-- Page 5 -->
+  <section id="page5">
+    <h1>Then why the hell you don't go study? 📚<br>Be responsible... Mature ban matureeee!</h1>
+    <div>
+      <button class="green-btn" onclick="nextPage('page6')">✅ Yeah I am going to study</button>
+      <button class="red-btn" onclick="redirectYT()">❌ I don’t want to study</button>
+    </div>
+  </section>
+
+  <!-- Page 6 -->
+  <section id="page6">
+    <h1>Very good! 🎉 You are a good student.</h1>
+    <p>Thanking you 🙌</p>
+  </section>
+
+  <script>
+    function nextPage(nextId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(nextId).classList.add("active");
+    }
+
+    document.getElementById("trustBox").addEventListener("change", function() {
+      if (this.checked) {
+        nextPage('page2');
+      }
+    });
+
+    function redirectYT() {
+      window.location.href = "https://youtube.com/shorts/i2_KvAi8h4M?si=ITILG9s-hgFPuTAv";
+    }
+  </script>
+
+</body>
+</html>
